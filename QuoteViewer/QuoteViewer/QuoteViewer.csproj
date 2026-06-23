@@ -1,0 +1,99 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    QuoteViewer - A Windows XML quote viewer application
+    Copyright (C) 2026 Kevin Sandal (kdsandal@gmail.com)  Version: 2.0.0
+    GUID: b3e3ca57-c745-4f11-89a4-db4ab218982a
+
+    QuoteViewer is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    This program is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with this program.  If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>QuoteViewer</AssemblyName>
+    <RootNamespace>QuoteViewer</RootNamespace>
+    <Version>2.0.2</Version>
+    <AssemblyVersion>2.0.0.0</AssemblyVersion>
+    <FileVersion>2.0.2</FileVersion>
+    <Authors>Kevin Sandal</Authors>
+    <Company>Kevin Sandal</Company>
+    <Description>A Windows XML quote viewer for displaying and exporting quotes.</Description>
+    <Copyright>Copyright © 2026 Kevin Sandal. GNU General Public License v3.</Copyright>
+    <RepositoryUrl>https://codeberg.org/Paladyn451/QuoteViewer</RepositoryUrl>
+    <PackageProjectUrl></PackageProjectUrl>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationIcon>Resources\AppIcon\qv.ico</ApplicationIcon>
+    <Platforms>x64</Platforms>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>CS1591, CS1574</NoWarn>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>appicon.png</PackageIcon>
+  </PropertyGroup>
+
+  <!-- Embed the sample XML and the splash screen image at compile time -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\Raw\SampleQuotes.xml" />
+    <EmbeddedResource Include="Resources\Splash\splash.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Markdig" Version="0.40.0" />
+  </ItemGroup>
+
+  <!-- Files copied to the executable folder at build time -->
+  <ItemGroup>
+    <Content Include="Resources\AppIcon\qv.ico">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>qv.ico</Link>
+    </Content>
+    <Content Include="Resources\AppIcon\appicon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>appicon.png</Link>
+    </Content>
+    <Content Include="Resources\Raw\SampleQuotes.xml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>SampleQuotes.xml</Link>
+    </Content>
+    <Content Include="Resources\Fonts\OpenSans-Regular.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Resources\Fonts\OpenSans-Regular.ttf</Link>
+    </Content>
+    <Content Include="Resources\Fonts\OpenSans-SemiBold.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Resources\Fonts\OpenSans-SemiBold.ttf</Link>
+    </Content>
+    <Content Include="Resources\Fonts\OpenSans-Italic.ttf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>Resources\Fonts\OpenSans-Italic.ttf</Link>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\README.md">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="Resources\AppIcon\appicon.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+</Project>

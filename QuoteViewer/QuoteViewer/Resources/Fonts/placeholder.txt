@@ -1,0 +1,10 @@
+Place font files here before building.
+
+Required:
+  OpenSans-Regular.ttf
+  OpenSans-Semibold.ttf
+
+Download from: https://fonts.google.com/specimen/Open+Sans
+License: Apache License 2.0
+
+The MAUI build pipeline embeds these files automatically once present.
