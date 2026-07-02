@@ -78,7 +78,7 @@ internal sealed class SplashForm : Form
 
         // ── Version ──────────────────────────────────────────────────────
         var lblVer = MakeLabel(
-            "Version 2.0.0",
+            "Version 2.0.3",
             FontService.Regular(11),
             Color.LightSkyBlue,
             new Rectangle(100, 72, 380, 24));

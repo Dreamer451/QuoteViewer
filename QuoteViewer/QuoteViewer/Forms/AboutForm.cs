@@ -58,7 +58,7 @@ internal sealed class AboutForm : Form
             new Rectangle(tx, 18, 330, 34)));
 
         // ── Version ─────────────────────────────────────────────────────────
-        Controls.Add(MakeLabel("Version 2.0.0",
+        Controls.Add(MakeLabel("Version 2.0.3",
             FontService.Regular(10),
             Color.DimGray,
             new Rectangle(tx, 52, 330, 20)));
