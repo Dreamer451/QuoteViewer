@@ -54,6 +54,22 @@ public sealed class AppPreferences
     /// <summary>Gets or sets the saved pixel width of the Author column.</summary>
     public int AuthorColumnWidth { get; set; } = 180;
 
+    /// <summary>Gets or sets the saved pixel width of the Quote column.</summary>
+    public int QuoteColumnWidth { get; set; } = 400;
+
+    // ── Main window state ─────────────────────────────────────────────────────
+
+    /// <summary>Gets or sets the saved main-window state (FormWindowState as int).</summary>
+    public int WindowState { get; set; } = 0; // 0 = Normal, 1 = Minimized, 2 = Maximized
+
+    // ── Help window geometry & state ──────────────────────────────────────────
+
+    public int HelpWindowWidth { get; set; } = 780;
+    public int HelpWindowHeight { get; set; } = 600;
+    public int HelpWindowLeft { get; set; } = -1;
+    public int HelpWindowTop { get; set; } = -1;
+    public int HelpWindowState { get; set; } = 0;
+
     // ── Persistence ──────────────────────────────────────────────────────────
 
     private static readonly string SettingsDir =

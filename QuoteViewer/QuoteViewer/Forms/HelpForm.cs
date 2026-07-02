@@ -16,6 +16,8 @@
 // along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 using System.Diagnostics;
+using System.Linq;
+using QuoteViewer.Services;
 using Markdig;
 
 namespace QuoteViewer.Forms;
@@ -87,7 +89,13 @@ internal sealed class HelpForm : Form
         AcceptButton = btnClose;
 
         // ── Load content after the form is ready ────────────────────────────
-        Load += (_, _) => browser.DocumentText = BuildHtml();
+        Load += (_, _) =>
+        {
+            RestoreWindowBounds();
+            browser.DocumentText = BuildHtml();
+        };
+
+        FormClosed += (_, _) => SaveWindowBounds();
     }
 
     // ── Helpers ─────────────────────────────────────────────────────────────
@@ -153,6 +161,66 @@ internal sealed class HelpForm : Form
             </body>
             </html>
             """;
+    }
+
+    private void RestoreWindowBounds()
+    {
+        try
+        {
+            var prefs = AppPreferences.Load();
+            if (prefs.HelpWindowWidth > 200 && prefs.HelpWindowHeight > 150)
+                Size = new Size(prefs.HelpWindowWidth, prefs.HelpWindowHeight);
+
+            if (prefs.HelpWindowLeft >= 0 && prefs.HelpWindowTop >= 0)
+            {
+                var savedRect = new Rectangle(prefs.HelpWindowLeft, prefs.HelpWindowTop, Width, Height);
+                bool visible = Screen.AllScreens.Any(s => s.WorkingArea.IntersectsWith(savedRect));
+                if (visible)
+                {
+                    StartPosition = FormStartPosition.Manual;
+                    Location = new Point(prefs.HelpWindowLeft, prefs.HelpWindowTop);
+                }
+            }
+
+            if (prefs.HelpWindowState == 2) WindowState = FormWindowState.Maximized;
+            else if (prefs.HelpWindowState == 1) WindowState = FormWindowState.Minimized;
+            else WindowState = FormWindowState.Normal;
+        }
+        catch { }
+    }
+
+    private void SaveWindowBounds()
+    {
+        try
+        {
+            var prefs = AppPreferences.Load();
+            if (WindowState == FormWindowState.Maximized)
+            {
+                prefs.HelpWindowState = 2;
+                prefs.HelpWindowWidth = RestoreBounds.Width;
+                prefs.HelpWindowHeight = RestoreBounds.Height;
+                prefs.HelpWindowLeft = RestoreBounds.Left;
+                prefs.HelpWindowTop = RestoreBounds.Top;
+            }
+            else if (WindowState == FormWindowState.Minimized)
+            {
+                prefs.HelpWindowState = 1;
+                prefs.HelpWindowWidth = Width;
+                prefs.HelpWindowHeight = Height;
+                prefs.HelpWindowLeft = Left;
+                prefs.HelpWindowTop = Top;
+            }
+            else
+            {
+                prefs.HelpWindowState = 0;
+                prefs.HelpWindowWidth = Width;
+                prefs.HelpWindowHeight = Height;
+                prefs.HelpWindowLeft = Left;
+                prefs.HelpWindowTop = Top;
+            }
+            prefs.Save();
+        }
+        catch { }
     }
 
     /// <summary>

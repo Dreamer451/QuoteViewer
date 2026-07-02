@@ -396,9 +396,19 @@ internal sealed class MainForm : Form
     {
         _prefs = AppPreferences.Load();
         RestoreWindowBounds();
+        // Restore window state (Maximized)
+        try
+        {
+            if (_prefs.WindowState == 2) WindowState = FormWindowState.Maximized;
+            else if (_prefs.WindowState == 1) WindowState = FormWindowState.Minimized;
+            else WindowState = FormWindowState.Normal;
+        }
+        catch { }
 
         if (_prefs.AuthorColumnWidth > 0)
             _colAuthor.Width = _prefs.AuthorColumnWidth;
+        if (_prefs.QuoteColumnWidth > 0)
+            _colQuote.Width = _prefs.QuoteColumnWidth;
 
         // Trigger initial toolbar layout
         PositionToolbarControls(null, EventArgs.Empty);
@@ -431,12 +441,40 @@ internal sealed class MainForm : Form
     /// <param name="e">Event arguments.</param>
     private void OnClosed(object? sender, FormClosedEventArgs e)
     {
-        _prefs.WindowWidth       = Width;
-        _prefs.WindowHeight      = Height;
-        _prefs.WindowLeft        = Left;
-        _prefs.WindowTop         = Top;
-        _prefs.AuthorColumnWidth = _colAuthor.Width;
-        _prefs.Save();
+        // Save window bounds and state. If maximized, save the restore bounds so
+        // reopening restores the normal window size and position.
+        try
+        {
+            if (WindowState == FormWindowState.Maximized)
+            {
+                _prefs.WindowState = 2;
+                _prefs.WindowWidth = RestoreBounds.Width;
+                _prefs.WindowHeight = RestoreBounds.Height;
+                _prefs.WindowLeft = RestoreBounds.Left;
+                _prefs.WindowTop = RestoreBounds.Top;
+            }
+            else if (WindowState == FormWindowState.Minimized)
+            {
+                _prefs.WindowState = 1;
+                _prefs.WindowWidth = Width;
+                _prefs.WindowHeight = Height;
+                _prefs.WindowLeft = Left;
+                _prefs.WindowTop = Top;
+            }
+            else
+            {
+                _prefs.WindowState = 0;
+                _prefs.WindowWidth = Width;
+                _prefs.WindowHeight = Height;
+                _prefs.WindowLeft = Left;
+                _prefs.WindowTop = Top;
+            }
+
+            _prefs.AuthorColumnWidth = _colAuthor.Width;
+            _prefs.QuoteColumnWidth  = _colQuote.Width;
+            _prefs.Save();
+        }
+        catch { /* best-effort */ }
     }
 
     /// <summary>
